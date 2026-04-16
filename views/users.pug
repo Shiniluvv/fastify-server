@@ -1,0 +1,13 @@
+html
+  head
+    title Список пользователей
+  body
+    h1 Список пользователей
+    if users.length
+      ul
+        each user in users
+          li #{user.name} (Email: #{user.email})
+    else
+      p Пользователей пока нет.
+    hr
+    a(href="/users/create") ➕ Создать нового пользователя

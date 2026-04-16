@@ -1,0 +1,17 @@
+html
+  head
+    title Создание пользователя
+  body
+    h1 Создание нового пользователя
+    form(action="/users" method="POST")
+      label Имя:
+      input(type="text" name="name" required)
+      br
+      br
+      label Email:
+      input(type="email" name="email" required)
+      br
+      br
+      button(type="submit") ✅ Создать
+    hr
+    a(href="/users") ⬅ Назад к списку
