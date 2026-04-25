@@ -1,3 +1,9 @@
 node_modules/
 .env
 *.log
+/generated/prisma
+prisma/*.db
+prisma/*.db-journal
+.env
+prisma/*.db
+.env

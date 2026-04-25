@@ -1,0 +1,31 @@
+html
+  head
+    title Список пользователей
+    style.
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+      th { background-color: #f2f2f2; }
+      button { cursor: pointer; }
+  body
+    h1 Список пользователей
+    if users && users.length
+      table
+        tr
+          th ID
+          th Имя
+          th Email
+          th Действия
+        each user in users
+          tr
+            td= user.id
+            td= user.name
+            td= user.email
+            td
+              a(href=`/users/${user.id}/edit`) ✏️ Редактировать
+              | &nbsp;|&nbsp;
+              form(action=`/users/${user.id}/delete` method="POST" style="display:inline")
+                button(type="submit" onclick="return confirm('Удалить пользователя?')") 🗑️ Удалить
+    else
+      p Пользователей пока нет.
+    hr
+    a(href="/users/create") ➕ Создать нового пользователя
